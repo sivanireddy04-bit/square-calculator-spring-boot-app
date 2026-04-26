@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Square Calculator</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            background: url('bg.png') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* 💎 Glass Card (matches image center panel) */
+        .card {
+            width: 420px;
+            padding: 40px;
+            border-radius: 30px;
+            background: rgba(10, 25, 60, 0.6);
+            backdrop-filter: blur(20px);
+            box-shadow:
+                0 0 40px rgba(0,0,0,0.6),
+                inset 0 0 20px rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 90%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        /* 🎯 Exact gradient button */
+        button {
+            width: 90%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #7f5af0, #4f9cff);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* 📦 Result section */
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .area {
+            font-size: 32px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Square Area Calculator</h1>
+        <p>Enter the side of the square to calculate its area</p>
+
+        <input type="number" id="side" placeholder="Enter side length">
+
+        <button onclick="calculate()">Calculate</button>
+
+        <div class="result-box">
+            <div>Area</div>
+            <div class="area" id="result">0</div>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            let side = document.getElementById("side").value;
+
+            fetch(`http://localhost:8080/api/square/area?side=${side}`)
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("result").innerHTML = data;
+                });
+        }
+    </script>
+
+</body>
+</html>
